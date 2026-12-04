@@ -68,7 +68,3 @@ tensorust/
     ├── tensor_tests.rs       # testes de integração do Tensor Engine
     └── tensor_ops_tests.rs   # testes de integração das operações matemáticas
 ```
-
-## Licença
-
-A definir.
