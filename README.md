@@ -15,11 +15,7 @@ matemático e de machine learning (sem bindings para bibliotecas C/C++ como
 BLAS, PyTorch ou TensorFlow). O projeto evolui em três linhas de
 maturidade:
 
-| Linha | Versões | Foco |
-|---|---|---|
-| 1 — Iniciais | v0.1.0 – v0.5.0 | Tensor Engine, operações básicas, Autograd, redes neurais simples, primeira versão utilizável |
-| 2 — Intermediárias | v0.6.0 – v0.10.0 | Evolução de Tensor Engine, Autograd, NN Engine, otimizadores, datasets, memória, desempenho, TUI |
-| 3 — Avançadas | v0.11.0 – v1.0.0 | Arquitetura consolidada, operações avançadas, paralelismo, backend otimizado, serialização, TUI completa, documentação e benchmarks |
+
 
 ## O que já existe (v0.1.0)
 
