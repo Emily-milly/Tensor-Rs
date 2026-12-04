@@ -1,0 +1,17 @@
+[package]
+name = "tensorust"
+version = "0.1.0"
+edition = "2021"
+description = "Framework de deep learning em Rust, construído em etapas progressivas"
+
+[lib]
+name = "tensorust"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tensorust-tui"
+path = "src/bin/tui.rs"
+
+[dependencies]
+crossterm = "0.27"
+ratatui = "0.26"
