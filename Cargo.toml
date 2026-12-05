@@ -1,0 +1,22 @@
+[package]
+name = "tensorust"
+version = "0.2.0"
+edition = "2021"
+description = "A deep learning framework built from scratch in Rust, developed progressively from v0.1.0 to v1.0.0"
+license = "MIT"
+repository = "https://github.com/Emily-milly/Tensor-Rs"
+readme = "README.md"
+keywords = ["tensor", "deep-learning", "machine-learning", "autograd", "neural-network"]
+categories = ["science", "mathematics"]
+
+[lib]
+name = "tensorust"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tensorust-tui"
+path = "src/bin/tui.rs"
+
+[dependencies]
+crossterm = "0.27"
+ratatui = "0.26"
