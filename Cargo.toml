@@ -1,6 +1,6 @@
 [package]
 name = "tensorust"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 description = "A deep learning framework built from scratch in Rust, developed progressively from v0.1.0 to v1.0.0"
 license = "MIT"
