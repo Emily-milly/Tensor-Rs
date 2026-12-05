@@ -42,13 +42,6 @@ framework real e funcional progressivamente, uma versão de cada vez, com
 testes e documentação em cada etapa, em vez de gerar um código enorme de
 uma só vez.
 
-O projeto evolui em três linhas de maturidade:
-
-| Linha | Versões | Foco |
-|---|---|---|
-| 1 — Iniciais | `v0.1.0` – `v0.5.0` | Tensor Engine, operações fundamentais, autograd, redes neurais simples, primeira versão utilizável |
-| 2 — Intermediárias | `v0.6.0` – `v0.10.0` | Broadcasting, autograd/grafo computacional mais completo, mais camadas e otimizadores, datasets, memória e desempenho, TUI mais rica |
-| 3 — Avançadas | `v0.11.0` – `v1.0.0` | Arquitetura consolidada, operações tensoriais avançadas, paralelismo, backend otimizado, serialização de modelos, TUI completa, documentação e benchmarks |
 
 ## Status atual
 
