@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Rust Edition](https://img.shields.io/badge/edition-2021-orange.svg)](./Cargo.toml)
-[![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.2.1-blue.svg)](./CHANGELOG.md)
 [![Status](https://img.shields.io/badge/status-early%20development-red.svg)](./ROADMAP.md)
 
 [Português](./README.pt-BR.md) · [Roadmap](./ROADMAP.md) · [Changelog](./CHANGELOG.md)

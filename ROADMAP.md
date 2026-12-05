@@ -8,8 +8,14 @@ Framework de deep learning em Rust, desenvolvido progressivamente em três
 linhas de maturidade, cada uma com cinco versões.
 
 ## Versão atual
-**v0.2.0 — Foundation** ✅ implementada, aguardando revisão/aprovação para
-avançar para v0.3.0.
+**v0.2.1 — TUI Enhancement** ✅ implementada, aguardando revisão/aprovação
+para avançar para v0.3.0.
+
+> Nota: `v0.2.1` não estava no plano original; foi inserida a pedido do
+> usuário como uma versão intercalada, dedicada exclusivamente à
+> interface Ratatui (sem mudanças na biblioteca). Segue o padrão SemVer
+> de patch release (mudança sem quebra de compatibilidade e sem novas
+> funcionalidades de biblioteca).
 
 ---
 
@@ -32,6 +38,19 @@ avançar para v0.3.0.
       unitários + 9 de integração = 43 testes, todos passando).
 - [x] Melhorias na interface Ratatui (painel com reduções, transpose e
       slice, destacado visualmente).
+
+### v0.2.1 — TUI Enhancement ✅ CONCLUÍDA (versão intercalada, fora do plano original)
+- [x] Interface com múltiplas abas (Tensor Explorer, Charts, Architecture
+      Preview), navegável por teclado.
+- [x] Tensor Explorer: painel de informações + heatmap colorido dos
+      valores de um tensor.
+- [x] Charts: `BarChart`, `Chart` (linha, com referência de média) e
+      `Sparkline`, todos com dados reais do Tensor Engine.
+- [x] Architecture Preview: diagrama estático da rede neural planejada
+      para v0.4.0, claramente marcado como preview não-funcional.
+- [x] Nenhuma mudança na biblioteca (`src/tensor/`) — escopo 100% TUI.
+- [x] 43/43 testes continuam passando (nenhum teste novo necessário,
+      já que a lógica da biblioteca não mudou).
 
 ### v0.3.0 — Alpha ⏳ PRÓXIMA (aguardando autorização)
 - [ ] Introdução do Autograd (rastreamento de operações, `requires_grad`).
@@ -90,15 +109,16 @@ documentação técnica, testes de integração e benchmarks.
 ---
 
 ## Testes realizados (acumulado)
-- `cargo check`: ✅ OK (v0.2.0).
-- `cargo test`: ✅ 43/43 testes passando (v0.2.0).
+- `cargo check`: ✅ OK (v0.2.1).
+- `cargo test`: ✅ 43/43 testes passando (inalterado desde v0.2.0, pois
+  v0.2.1 só mudou a TUI).
   - 34 testes unitários (`base`, `ops`, `reductions`, `shape_ops`).
   - 9 testes de integração (`tensor_tests.rs`, `tensor_ops_tests.rs`,
     `tensor_v0_2_tests.rs`).
-- `cargo build` (lib + bin `tensorust-tui`): ✅ OK.
+- `cargo build --release` (lib + bin `tensorust-tui`): ✅ OK.
 
 ## Próximos objetivos
-1. Aguardar sua revisão e aprovação da v0.2.0 (código, testes, changelog,
+1. Aguardar sua revisão e aprovação da v0.2.1 (interface, changelog,
    commits sugeridos).
 2. Após aprovação, iniciar o desenvolvimento da **v0.3.0 — Alpha**
    (Autograd, Computational Graph inicial, primeiras funcionalidades de

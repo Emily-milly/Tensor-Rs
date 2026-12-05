@@ -11,6 +11,45 @@ ocorrer em qualquer incremento de versão menor).
 
 Nada ainda.
 
+## [0.2.1] — TUI Enhancement — 2026-12-04
+
+Versão focada **exclusivamente** na interface de terminal — nenhuma
+mudança na biblioteca (`src/tensor/`). Todos os gráficos usam dados
+reais calculados pelo Tensor Engine; nenhuma funcionalidade de rede
+neural é simulada.
+
+### Added
+
+- Interface com **múltiplas abas** (`Tabs`): "Tensor Explorer",
+  "Charts", "Architecture Preview". Navegação com `←`/`→`, `h`/`l` ou
+  `Tab`; saída com `q` ou `Esc`.
+- **Tensor Explorer**: painel de informações (operações já existentes)
+  + **heatmap** colorido (azul → vermelho) dos valores de `tensor_a`,
+  célula por célula.
+- **Charts**:
+  - `BarChart` com os valores de `tensor_a` (barras escaladas x10 só
+    para altura visual; o rótulo de cada barra mostra o valor real).
+  - `Chart` (gráfico de linha) com os valores de `tensor_a` por índice
+    e uma linha de referência horizontal na média.
+  - `Sparkline` com a soma cumulativa de `tensor_a` (tendência).
+- **Architecture Preview**: diagrama estático (ASCII) da arquitetura de
+  rede neural planejada para v0.4.0, com banner de aviso claro de que é
+  **apenas um preview visual, não funcional** — nada é calculado ali.
+
+### Changed
+
+- `Cargo.toml`: versão `0.2.0` → `0.2.1`.
+- `src/bin/tui.rs`: reescrito por completo (única mudança de código
+  desta versão).
+
+### Known limitations (escopo, não bugs)
+
+- O `BarChart` usa valores escalados para inteiro (ratatui exige
+  `u64` para altura de barra); o valor real é mostrado como rótulo de
+  texto em cada barra, não há perda de informação para o usuário.
+- A aba "Architecture Preview" é deliberadamente estática/ilustrativa —
+  não há rede neural real até v0.4.0.
+
 ## [0.2.0] — Foundation — 2026-12-04
 
 ### Added
@@ -90,5 +129,6 @@ está planejado para versões futuras (ver ROADMAP.md).
   treinamento em tempo real (isso chega em versões futuras).
 
 [Unreleased]: #
+[0.2.1]: #
 [0.2.0]: #
 [0.1.0]: #
