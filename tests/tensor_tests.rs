@@ -1,6 +1,3 @@
-//! Testes de integração do Tensor Engine (Versão 1, Etapa 1).
-//! Testam apenas a API pública exposta pela crate `tensorust`.
-
 use tensorust::Tensor;
 
 #[test]
@@ -11,7 +8,6 @@ fn integration_create_and_reshape() {
 
     let r = t.reshape(vec![2, 6]).unwrap();
     assert_eq!(r.shape(), &[2, 6]);
-    // Os dados em row-major continuam na mesma ordem linear.
     assert_eq!(r.get(&[0, 0]).unwrap(), 1.0);
     assert_eq!(r.get(&[1, 5]).unwrap(), 12.0);
 }

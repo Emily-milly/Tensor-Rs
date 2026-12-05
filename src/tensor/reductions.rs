@@ -1,18 +1,6 @@
-//! Reduções sobre todos os elementos do tensor.
-//!
-//! v0.2.0 — Foundation.
-//!
-//! Estas são reduções "totais" (retornam um único `f64`), análogas ao
-//! `sum()` já existente desde v0.1.0. Reduções por eixo (ex.: `mean`
-//! apenas ao longo de uma dimensão, mantendo as demais) ficam para uma
-//! versão futura, quando broadcasting também estiver disponível.
-
 use super::{Tensor, TensorError};
 
 impl Tensor {
-    /// Média aritmética de todos os elementos do tensor.
-    ///
-    /// Retorna erro se o tensor não tiver elementos.
     pub fn mean(&self) -> Result<f64, TensorError> {
         if self.size() == 0 {
             return Err(TensorError::EmptyReduction);
@@ -20,10 +8,6 @@ impl Tensor {
         Ok(self.sum() / self.size() as f64)
     }
 
-    /// Maior valor entre todos os elementos do tensor.
-    ///
-    /// Retorna erro se o tensor não tiver elementos. Valores `NaN` são
-    /// ignorados na comparação (comportamento de `f64::max`).
     pub fn max(&self) -> Result<f64, TensorError> {
         if self.size() == 0 {
             return Err(TensorError::EmptyReduction);
@@ -35,10 +19,6 @@ impl Tensor {
             .fold(f64::NEG_INFINITY, f64::max))
     }
 
-    /// Menor valor entre todos os elementos do tensor.
-    ///
-    /// Retorna erro se o tensor não tiver elementos. Valores `NaN` são
-    /// ignorados na comparação (comportamento de `f64::min`).
     pub fn min(&self) -> Result<f64, TensorError> {
         if self.size() == 0 {
             return Err(TensorError::EmptyReduction);

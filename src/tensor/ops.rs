@@ -1,29 +1,7 @@
-//! Operações matemáticas fundamentais sobre `Tensor`.
-//!
-//! v0.1.0 — Prototype.
-//!
-//! Escopo proposital desta versão:
-//! - Operações elementwise: adição, subtração, multiplicação, divisão
-//!   (exigem shapes idênticos; broadcasting fica para uma versão futura
-//!   da linha de Tensor Engine).
-//! - Operações escalares: soma, subtração, multiplicação, divisão por um
-//!   único `f64`.
-//! - Negação unária.
-//! - Multiplicação de matrizes (`matmul`) para tensores 2D.
-//! - Redução simples: `sum()`.
-//!
-//! Operadores Rust idiomáticos (`+`, `-`, `*`, `/`, unário `-`) são
-//! fornecidos como conveniência sobre `&Tensor`, delegando para os
-//! métodos seguros que retornam `Result`. Os operadores entram em
-//! pânico em caso de erro (comportamento padrão em bibliotecas de
-//! tensores); para tratamento de erro explícito, use os métodos
-//! `checked_*` ou os próprios métodos base que retornam `Result`.
-
 use super::{Tensor, TensorError};
 use std::ops::{Add, Div, Mul, Neg, Sub};
 
 impl Tensor {
-    /// Aplica uma função elementwise entre dois tensores de mesmo shape.
     fn elementwise<F>(&self, other: &Tensor, f: F) -> Result<Tensor, TensorError>
     where
         F: Fn(f64, f64) -> f64,
@@ -43,34 +21,27 @@ impl Tensor {
         Tensor::from_vec(data, self.shape().to_vec())
     }
 
-    /// Aplica uma função unária a cada elemento, preservando o shape.
     fn map<F>(&self, f: F) -> Tensor
     where
         F: Fn(f64) -> f64,
     {
         let data: Vec<f64> = self.data().iter().map(|&x| f(x)).collect();
-        // Seguro: shape não muda e número de elementos é preservado.
         Tensor::from_vec(data, self.shape().to_vec())
             .expect("map preserva o shape original, não deveria falhar")
     }
 
-    /// Soma elementwise. Requer que `self` e `other` tenham o mesmo shape.
     pub fn add(&self, other: &Tensor) -> Result<Tensor, TensorError> {
         self.elementwise(other, |a, b| a + b)
     }
 
-    /// Subtração elementwise. Requer que `self` e `other` tenham o mesmo shape.
     pub fn sub(&self, other: &Tensor) -> Result<Tensor, TensorError> {
         self.elementwise(other, |a, b| a - b)
     }
 
-    /// Multiplicação elementwise (produto de Hadamard). Requer mesmo shape.
     pub fn mul(&self, other: &Tensor) -> Result<Tensor, TensorError> {
         self.elementwise(other, |a, b| a * b)
     }
 
-    /// Divisão elementwise. Requer mesmo shape. Retorna erro se algum
-    /// divisor for zero.
     pub fn div(&self, other: &Tensor) -> Result<Tensor, TensorError> {
         if other.data().iter().any(|&v| v == 0.0) {
             return Err(TensorError::DivisionByZero);
@@ -78,23 +49,18 @@ impl Tensor {
         self.elementwise(other, |a, b| a / b)
     }
 
-    /// Soma um escalar a todos os elementos.
     pub fn add_scalar(&self, scalar: f64) -> Tensor {
         self.map(|x| x + scalar)
     }
 
-    /// Subtrai um escalar de todos os elementos.
     pub fn sub_scalar(&self, scalar: f64) -> Tensor {
         self.map(|x| x - scalar)
     }
 
-    /// Multiplica todos os elementos por um escalar.
     pub fn mul_scalar(&self, scalar: f64) -> Tensor {
         self.map(|x| x * scalar)
     }
 
-    /// Divide todos os elementos por um escalar. Retorna erro se o
-    /// escalar for zero.
     pub fn div_scalar(&self, scalar: f64) -> Result<Tensor, TensorError> {
         if scalar == 0.0 {
             return Err(TensorError::DivisionByZero);
@@ -102,19 +68,14 @@ impl Tensor {
         Ok(self.map(|x| x / scalar))
     }
 
-    /// Negação unária: multiplica todos os elementos por -1.
     pub fn negate(&self) -> Tensor {
         self.map(|x| -x)
     }
 
-    /// Soma de todos os elementos do tensor (redução total).
     pub fn sum(&self) -> f64 {
         self.data().iter().sum()
     }
 
-    /// Multiplicação de matrizes (produto matricial clássico) para
-    /// tensores 2D. Não há broadcasting nem suporte a tensores com
-    /// rank diferente de 2 nesta versão.
     pub fn matmul(&self, other: &Tensor) -> Result<Tensor, TensorError> {
         if self.ndim() != 2 {
             return Err(TensorError::MatMulRankError {
@@ -142,7 +103,6 @@ impl Tensor {
             for j in 0..n {
                 let mut acc = 0.0;
                 for k in 0..k_a {
-                    // self[i, k] * other[k, j]
                     acc += self.get(&[i, k]).unwrap() * other.get(&[k, j]).unwrap();
                 }
                 result[i * n + j] = acc;
@@ -152,12 +112,6 @@ impl Tensor {
         Tensor::from_vec(result, vec![m, n])
     }
 }
-
-// --- Operadores idiomáticos (&Tensor), delegando para os métodos acima ---
-// Entram em pânico em caso de shapes incompatíveis, seguindo a convenção
-// comum de operadores aritméticos em bibliotecas de tensores (ndarray,
-// tch-rs, etc.). Para controle de erro explícito, use `Tensor::add`,
-// `Tensor::sub`, `Tensor::mul`, `Tensor::div` diretamente.
 
 impl Add for &Tensor {
     type Output = Tensor;
@@ -254,13 +208,10 @@ mod tests {
 
     #[test]
     fn test_matmul_basic() {
-        // A (2x3) x B (3x2) = C (2x2)
         let a = t(vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0], vec![2, 3]);
         let b = t(vec![7.0, 8.0, 9.0, 10.0, 11.0, 12.0], vec![3, 2]);
         let c = a.matmul(&b).unwrap();
         assert_eq!(c.shape(), &[2, 2]);
-        // linha0: [1*7+2*9+3*11, 1*8+2*10+3*12] = [58, 64]
-        // linha1: [4*7+5*9+6*11, 4*8+5*10+6*12] = [139, 154]
         assert_eq!(c.data(), &[58.0, 64.0, 139.0, 154.0]);
     }
 

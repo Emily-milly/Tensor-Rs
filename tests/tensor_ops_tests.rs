@@ -1,6 +1,3 @@
-//! Testes de integração das operações matemáticas fundamentais (v0.1.0).
-//! Testam apenas a API pública exposta pela crate `tensorust`.
-
 use tensorust::Tensor;
 
 #[test]
