@@ -41,13 +41,6 @@ or BLAS. The goal is to build a real, working framework progressively,
 one versioned release at a time, with tests and documentation at every
 step, rather than generating a large codebase all at once.
 
-The project evolves across three maturity lines:
-
-| Line | Versions | Focus |
-|---|---|---|
-| 1 — Early | `v0.1.0` – `v0.5.0` | Tensor engine, fundamental ops, autograd, simple neural networks, first usable version |
-| 2 — Intermediate | `v0.6.0` – `v0.10.0` | Broadcasting, a fuller autograd/computational graph, more layers & optimizers, datasets, memory & performance work, a richer TUI |
-| 3 — Advanced | `v0.11.0` – `v1.0.0` | Consolidated architecture, advanced tensor ops, parallelism, an optimized backend, model serialization, a complete TUI, docs & benchmarks |
 
 ## Current status
 
